@@ -89,8 +89,10 @@ export function AuthForm({
           "Account created. Please check your email inbox to confirm your address before signing in."
         );
       }
-    } catch {
-      setError("Authentication service error. Verify Supabase configuration.");
+    } catch (err: any) {
+  console.log("REAL ERROR:", err);
+  setError(err?.message || "Authentication service error");
+}
     } finally {
       setLoading(false);
     }
